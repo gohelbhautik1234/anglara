@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .section-container {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .hero-title {
+    @apply text-4xl font-extrabold leading-tight;
+  }
+
+  .hero-description {
+    @apply mt-4 max-w-md text-sm text-gray-600;
+  }
+
+  .stat-title {
+    @apply text-xl font-bold;
+  }
+
+  .stat-subtitle {
+    @apply text-xs text-gray-500;
+  }
+
+  .brand-bar {
+    @apply max-w-7xl mx-auto px-4 flex items-center justify-between
+           gap-6 text-white text-sm font-semibold overflow-x-auto;
+  }
+
+  .dress-card {
+    @apply relative bg-white rounded-2xl overflow-hidden h-56;
+  }
+
+  .dress-image {
+    @apply object-cover transition-transform duration-300;
+  }
+
+  .dress-label {
+    @apply absolute top-4 left-4 text-lg font-semibold text-black z-10;
+  }
+
+  .newsletter-wrapper {
+    @apply bg-black rounded-2xl p-6 flex flex-col items-center justify-between gap-6;
+  }
+
+  .newsletter-title {
+    @apply text-white text-2xl font-extrabold max-w-md text-center;
+  }
+
+  /* Typography */
+  .footer-title {
+    @apply font-semibold mb-4;
+  }
+
+  .footer-text {
+    @apply text-gray-600 text-sm;
+  }
+
+  /* Input & Button */
+  .email-input {
+    @apply bg-white w-full pl-10 pr-4 py-3 rounded-full text-sm outline-none;
+  }
+
+  .subscribe-button {
+    @apply bg-white text-black px-6 py-3 rounded-full text-sm font-semibold transition;
+  }
+
+  .subscribe-button:hover {
+    @apply bg-gray-200;
+  }
+
+  /* Social Icons */
+  .social-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-full border transition;
+  }
+
+  .social-icon:hover {
+    @apply bg-black text-white;
+  }
+
+  /* Footer Lists */
+  .footer-list {
+    @apply space-y-3 text-gray-600 text-sm;
+  }
+
+  /* Payment Badge */
+  .payment-badge {
+    @apply px-3 py-1 border rounded text-xs font-semibold;
+  }
+}
+
+/* ✅ RESPONSIVE PART (Tailwind v4 way) */
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 3rem; /* sm:text-5xl */
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 3.75rem; /* lg:text-6xl */
+  }
+}
+
+@media (min-width: 640px) {
+  .footer-container {
+    padding-inline: 1.5rem; /* sm:px-6 */
+  }
+}
+
+@media (min-width: 768px) {
+  .newsletter-wrapper {
+    flex-direction: row;
+    padding: 2.5rem; /* md:p-10 */
+  }
+
+  .newsletter-title {
+    font-size: 1.875rem; /* md:text-3xl */
+    text-align: left;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-container {
+    padding-inline: 2rem; /* lg:px-8 */
+  }
+}
