@@ -1,6 +1,8 @@
-"use Client";
+"use client";
+
 import { CartItemProps } from "@/types";
 import Image from "next/image";
+
 export default function CartItem({
   products,
   addQuantity = () => {},
@@ -16,10 +18,17 @@ export default function CartItem({
           products.map((item) => (
             <div
               key={item.id}
-              className="relative flex items-center justify-between rounded-lg border border-gray-200 p-4"
+              className="
+                relative
+                flex flex-col
+                sm:flex-row sm:items-center
+                gap-4
+                rounded-lg border border-gray-200
+                p-4
+              "
             >
-              <div className="flex items-center gap-4">
-                 <div className="relative w-24 h-24 flex-shrink-0">
+              <div className="flex gap-4 flex-1">
+                <div className="relative w-24 h-24 flex-shrink-0">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -28,8 +37,8 @@ export default function CartItem({
                   />
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-base max-w-[220px] truncate">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-base leading-snug break-words">
                     {item.title}
                   </h3>
 
@@ -39,14 +48,24 @@ export default function CartItem({
                   <p className="text-sm text-gray-600">
                     Color: <span className="font-medium">Blue</span>
                   </p>
+
                   <p className="mt-1 font-bold text-lg">${item.price}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-6">
-                <div className="flex items-center rounded-full border border-gray-300 bg-gray-100 px-3 py-1 gap-3">
+              <div
+                className="
+                  flex
+                  items-center
+                  justify-between
+                  sm:justify-end
+                  gap-4
+                  w-full sm:w-auto
+                "
+              >
+                <div className="flex items-center rounded-full border border-gray-300 bg-gray-100 px-3 py-1 gap-4">
                   <button
-                    className="text-lg font-bold text-gray-700 hover:text-gray-900"
+                    className="text-lg font-bold text-gray-700 hover:text-black"
                     onClick={() => removeItemsQuantity(item.id)}
                   >
                     −
@@ -57,25 +76,31 @@ export default function CartItem({
                   </span>
 
                   <button
-                    className="text-lg font-bold text-gray-700 hover:text-gray-900"
+                    className="text-lg font-bold text-gray-700 hover:text-black"
                     onClick={() => addQuantity(item.id)}
                   >
                     +
                   </button>
                 </div>
-              </div>
 
-              <button
-                onClick={() => DeleteItem(item.id)}
-                className="absolute top-4 right-4 w-5 h-5 text-red-600 hover:text-red-700"
-              >
-                <Image
-                  src="/deleteicon.png"
-                  alt="Delete"
-                  fill
-                  className="object-contain"
-                />
-              </button>
+                <button
+                  onClick={() => DeleteItem(item.id)}
+                  className="
+                    w-8 h-8
+                    flex items-center justify-center
+                    rounded-full
+                    hover:bg-red-50
+                    transition
+                  "
+                >
+                  <Image
+                    src="/deleteicon.png"
+                    alt="Delete"
+                    width={20}
+                    height={20}
+                  />
+                </button>
+              </div>
             </div>
           ))}
       </div>

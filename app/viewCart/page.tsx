@@ -95,20 +95,25 @@ export default function viewCart() {
 
   return (
     <>
-      <div className="flex flex-col lg:flex-row">
-        <div className="lg:w-[70%] w-full">
-          <CartItem
-            products={items}
-            addQuantity={addItemQuantity}
-            removeItemsQuantity={removeItemsQuantity}
-            DeleteItem={removeItems}
-          />
-        </div>
+<div className="max-w-6xl mx-auto px-4">
+  <div className="flex flex-col lg:flex-row gap-6 items-start">
+    
+    <div className="w-full lg:w-[70%]">
+      <CartItem
+        products={items}
+        addQuantity={addItemQuantity}
+        removeItemsQuantity={removeItemsQuantity}
+        DeleteItem={removeItems}
+      />
+    </div>
 
-        <div className="lg:w-[30%] w-full">
-          <CartSummary order={bill} />
-        </div>
-      </div>
+    <div className="w-full lg:w-[30%] md:mt-22">
+      <CartSummary order={bill} />
+    </div>
+
+  </div>
+</div>
+
     </>
   );
 }
